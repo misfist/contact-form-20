@@ -95,12 +95,11 @@ function cf_deliver_mail() {
 
         $headers = "From: $name <$to>" . "\r\n"; //creates header variable for email and adds the name and email address to the variable
 
-//var_dump echoes user input to screen for debugging. Remove // to activate.
+    //var_dump echoes user input to screen for debugging. Remove // to activate.
         //echo '<div><pre>';
         //var_dump( $email_content, $to, esc_attr( $headers ) );
         //echo '</pre></div>';
 
-// If everything is okay and an email has been processed for sending, display a success message for the customer
         if ( wp_mail( $to, $subject, $email_content, $headers ) ) { 
             echo '<div>';
             echo '<p>Thanks for contacting me, expect a response soon.</p>';
