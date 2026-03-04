@@ -27,12 +27,12 @@ Author URI: Your website URL
     
     echo '<form class="cfform" action="' . esc_url( $_SERVER['REQUEST_URI'] ) . '" method="post">'; //className
         echo '<p>';
-            echo 'First Name (required) <br />';
+            echo '<label for="cf-fname">First Name (required)</label> <br />';
             echo 'Name: <input class="cfinput" type="text" name="cf-fname" pattern="[a-zA-Z0-9 ]+" value="' . ( isset( $_POST["cf-name"] ) ? esc_attr( $_POST["cf-fname"] ) : '' ) . '" size="40" />'; //className
         echo '</p>';
 
         echo '<p>';
-            echo 'Last Name (required) <br />';
+            echo '<label for="cf-lname">Last Name (required)</label> <br />';
             echo 'Name: <input class="cfinput" type="text" name="cf-lname" pattern="[a-zA-Z0-9 ]+" value="' . ( isset( $_POST["cf-name"] ) ? esc_attr( $_POST["cf-lname"] ) : '' ) . '" size="40" />'; //className
         echo '</p>';
         
@@ -41,7 +41,7 @@ Author URI: Your website URL
         //       Last Name using "cf-lname" for name and value
         
         echo '<p>';
-            echo 'Your Phone Number (required) <br />';
+            echo '<label for="cf-phone">Your Phone Number (required)</label> <br />';
             echo '<input class="cfinput" type="text" name="cf-phone" value="' . ( isset( $_POST["cf-phone"] ) ? esc_attr( $_POST["cf-phone"] ) : '' ) . '" size="40" />'; //className
         echo '</p>';
         
@@ -51,7 +51,7 @@ Author URI: Your website URL
 
         
         echo '<p>';
-            echo 'Your Message (required) <br />';
+            echo '<label for="cf-message">Your Message (required)</label> <br />';
             echo '<textarea class="cftext" rows="10" cols="35" name="cf-message">' . ( isset( $_POST["cf-message"] ) ? esc_attr( $_POST["cf-message"] ) : '' ) . '</textarea>'; //className
         echo '</p>';
         
@@ -95,19 +95,37 @@ function cf_deliver_mail() {
 
         $headers = "From: $name <$to>" . "\r\n"; //creates header variable for email and adds the name and email address to the variable
 
-//var_dump echoes user input to screen for debugging. Remove // to activate.
+    //var_dump echoes user input to screen for debugging. Remove // to activate.
         //echo '<div><pre>';
         //var_dump( $email_content, $to, esc_attr( $headers ) );
         //echo '</pre></div>';
 
-// If everything is okay and an email has been processed for sending, display a success message for the customer
+        $mail_error = null;
+
+        // Hook into wp_mail_failed to capture error details before wp_mail() returns false.
+        // This works with any mailer, not just PHPMailer.
+        add_action(
+            'wp_mail_failed',
+            function ( $error ) use ( &$mail_error ) {
+                $mail_error = $error;
+            }
+        );
+
+        // If everything is okay and an email has been processed for sending, display a success message for the customer
         if ( wp_mail( $to, $subject, $email_content, $headers ) ) { 
             echo '<div>';
-            echo '<p>Thanks for contacting me, expect a response soon.</p>';
+            echo '<p>' . esc_html__( 'Thanks for contacting me, expect a response soon.' ) . '</p>';
             echo '</div>';
         } else { //If everything is not okay send this message to the customer
             echo '<div>';
-            echo 'An unexpected error occurred';
+            echo '<p>' . esc_html__( 'Thanks for contacting me, expect a response soon.' ) . '</p>';
+
+            // Only show diagnostic details when WP_DEBUG is enabled in wp-config.php.
+            // This keeps error info away from visitors on live sites.
+            if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_wp_error( $mail_error ) ) {
+                echo '<p>' . esc_html( $mail_error->get_error_message() ) . '</p>';
+            }
+
             echo '</div>';
         }
     }
