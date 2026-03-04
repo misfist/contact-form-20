@@ -102,11 +102,11 @@ function cf_deliver_mail() {
 
         if ( wp_mail( $to, $subject, $email_content, $headers ) ) { 
             echo '<div>';
-            echo '<p>Thanks for contacting me, expect a response soon.</p>';
+            echo '<p>' . esc_html__( 'Thanks for contacting me, expect a response soon.' ) . '</p>';
             echo '</div>';
         } else { //If everything is not okay send this message to the customer
             echo '<div>';
-            echo 'An unexpected error occurred';
+            echo '<p>' . esc_html__( 'Thanks for contacting me, expect a response soon.' ) . '</p>';
             echo '</div>';
         }
     }
