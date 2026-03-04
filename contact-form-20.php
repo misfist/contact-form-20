@@ -100,6 +100,18 @@ function cf_deliver_mail() {
         //var_dump( $email_content, $to, esc_attr( $headers ) );
         //echo '</pre></div>';
 
+        $mail_error = null;
+
+        // Hook into wp_mail_failed to capture error details before wp_mail() returns false.
+        // This works with any mailer, not just PHPMailer.
+        add_action(
+            'wp_mail_failed',
+            function ( $error ) use ( &$mail_error ) {
+                $mail_error = $error;
+            }
+        );
+
+        // If everything is okay and an email has been processed for sending, display a success message for the customer
         if ( wp_mail( $to, $subject, $email_content, $headers ) ) { 
             echo '<div>';
             echo '<p>' . esc_html__( 'Thanks for contacting me, expect a response soon.' ) . '</p>';
@@ -107,6 +119,13 @@ function cf_deliver_mail() {
         } else { //If everything is not okay send this message to the customer
             echo '<div>';
             echo '<p>' . esc_html__( 'Thanks for contacting me, expect a response soon.' ) . '</p>';
+
+            // Only show diagnostic details when WP_DEBUG is enabled in wp-config.php.
+            // This keeps error info away from visitors on live sites.
+            if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_wp_error( $mail_error ) ) {
+                echo '<p>' . esc_html( $mail_error->get_error_message() ) . '</p>';
+            }
+
             echo '</div>';
         }
     }
