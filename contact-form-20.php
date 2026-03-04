@@ -27,12 +27,12 @@ Author URI: Your website URL
     
     echo '<form class="cfform" action="' . esc_url( $_SERVER['REQUEST_URI'] ) . '" method="post">'; //className
         echo '<p>';
-            echo 'First Name (required) <br />';
+            echo '<label for="cf-fname">First Name (required)</label> <br />';
             echo 'Name: <input class="cfinput" type="text" name="cf-fname" pattern="[a-zA-Z0-9 ]+" value="' . ( isset( $_POST["cf-name"] ) ? esc_attr( $_POST["cf-fname"] ) : '' ) . '" size="40" />'; //className
         echo '</p>';
 
         echo '<p>';
-            echo 'Last Name (required) <br />';
+            echo '<label for="cf-lname">Last Name (required)</label> <br />';
             echo 'Name: <input class="cfinput" type="text" name="cf-lname" pattern="[a-zA-Z0-9 ]+" value="' . ( isset( $_POST["cf-name"] ) ? esc_attr( $_POST["cf-lname"] ) : '' ) . '" size="40" />'; //className
         echo '</p>';
         
@@ -41,7 +41,7 @@ Author URI: Your website URL
         //       Last Name using "cf-lname" for name and value
         
         echo '<p>';
-            echo 'Your Phone Number (required) <br />';
+            echo '<label for="cf-phone">Your Phone Number (required)</label> <br />';
             echo '<input class="cfinput" type="text" name="cf-phone" value="' . ( isset( $_POST["cf-phone"] ) ? esc_attr( $_POST["cf-phone"] ) : '' ) . '" size="40" />'; //className
         echo '</p>';
         
@@ -51,7 +51,7 @@ Author URI: Your website URL
 
         
         echo '<p>';
-            echo 'Your Message (required) <br />';
+            echo '<label for="cf-message">Your Message (required)</label> <br />';
             echo '<textarea class="cftext" rows="10" cols="35" name="cf-message">' . ( isset( $_POST["cf-message"] ) ? esc_attr( $_POST["cf-message"] ) : '' ) . '</textarea>'; //className
         echo '</p>';
         
